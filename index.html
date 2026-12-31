@@ -303,6 +303,114 @@ a.fab:not(.up){animation:pulse 2.8s infinite}
 ::-webkit-scrollbar{width:11px}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:9px;border:3px solid var(--bg)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 </style>
+<style id="pro">
+:root{--r:26px;--shadow:0 1px 2px rgba(27,42,107,.06),0 24px 48px -30px rgba(27,42,107,.5)}
+body{-webkit-font-smoothing:antialiased}
+section{padding-top:104px;padding-bottom:104px}
+h2{letter-spacing:-.02em}
+/* sur-titres */
+main h2::before{display:block;width:max-content;margin-bottom:.9rem;padding:.35rem .85rem;border-radius:99px;background:rgba(242,122,26,.12);color:var(--orange-d);font:800 .76rem/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.dark main h2::before,.process h2::before{color:var(--sun)}
+#pourquoi h2::before{content:"Nos atouts"}#services h2::before{content:"Ce que nous faisons"}#realisations h2::before{content:"Portfolio"}#processus h2::before{content:"Notre méthode"}#contact h2::before{content:"Devis gratuit"}
+/* barre du haut en capsule de verre */
+.topbar,.topbar.small{left:14px;right:14px;top:10px;height:66px;padding:0 1.1rem;border:1px solid var(--line);border-radius:99px;background:var(--top);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);max-width:1320px;margin:0 auto;box-shadow:0 14px 34px -22px rgba(14,23,67,.55);transition:height .3s var(--ease),top .3s var(--ease),translate .4s var(--ease)}
+.topbar.small{height:58px;top:8px}.topbar.hide{translate:0 -130%}
+.progress{height:4px}#admin h2{font-size:2rem}
+@media(min-width:1101px){#burger{display:none}}
+/* accueil */
+.hero{padding-top:128px;padding-bottom:120px;background:radial-gradient(60% 55% at 78% 40%,#3b52b8,transparent 70%),radial-gradient(40% 45% at 0 100%,rgba(242,122,26,.22),transparent 70%),linear-gradient(160deg,var(--navy),var(--navy-d))}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px at var(--mx,70%) var(--my,30%),rgba(255,184,77,.13),transparent 70%)}
+.hero .frame{background:rgba(255,184,77,.08)}
+.badge-live{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;padding:.4rem 1rem;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.07);font-weight:800;font-size:.85rem}
+.badge-live i{width:8px;height:8px;border-radius:50%;background:#43e09b;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(67,224,155,.7)}70%,100%{box-shadow:0 0 0 9px rgba(67,224,155,0)}}
+.stick{position:absolute;z-index:6;display:flex;align-items:center;gap:.45rem;padding:.55rem .8rem;border-radius:14px;background:#fff;color:#1b2a6b;font:800 .8rem var(--body);box-shadow:0 18px 34px -16px rgba(0,0,0,.6);pointer-events:none;animation:bob 5s ease-in-out infinite}
+.stick b{width:18px;height:18px;border-radius:50%;margin-right:-.75rem;border:2px solid #fff}
+.stick.s1{left:-4%;top:2%}.stick.s2{right:-2%;bottom:13%;animation-delay:-2.5s}
+.cursor-tag{position:absolute;z-index:7;left:6%;bottom:9%;pointer-events:none;animation:roam 9s var(--ease) infinite}
+.cursor-tag svg{width:24px;height:24px;fill:var(--orange);stroke:#fff;stroke-width:1.5}
+.cursor-tag span{display:block;margin:-4px 0 0 18px;padding:.15rem .65rem;border-radius:99px;background:var(--orange);color:var(--navy-d);font-weight:800;font-size:.75rem}
+@keyframes bob{50%{translate:0 -12px}}
+@keyframes roam{35%{translate:60px -46px}65%{translate:22px 12px}}
+/* bandeau défilant */
+.ribbon{font-size:1.05rem;padding:.85rem 0;position:relative;z-index:3}
+.ribbon span::after{content:"✦";margin-left:2.8rem;opacity:.6}
+/* atouts */
+.why{padding-top:96px}
+.why-grid article{padding:2rem 1.7rem;border-radius:var(--r);counter-increment:why}
+.why-grid{counter-reset:why}
+.why-grid article::after{content:"0" counter(why);position:absolute;right:1.2rem;top:.7rem;font:700 4rem var(--display);color:var(--head);opacity:.06}
+.stats-strip{background:linear-gradient(120deg,var(--navy),var(--navy-d));padding:2rem .6rem;border-radius:var(--r)}
+.stats-strip>div+div{border-left:1px solid rgba(255,255,255,.14)}
+/* boutique */
+.shop{position:relative;overflow:hidden;border:0;background:linear-gradient(115deg,#f27a1a,#ffb84d);padding:2rem;box-shadow:0 30px 50px -30px #f27a1a}
+.shop h3,.shop p{color:#0e1743}.shop .ico{background:#fff;color:#1b2a6b}
+.shop .btn-orange{background:#0e1743;color:#fff;box-shadow:none}
+.shop::after{content:"";position:absolute;width:240px;height:240px;right:-60px;top:-120px;border-radius:50%;border:36px solid rgba(255,255,255,.22);pointer-events:none}
+.shop>*{position:relative;z-index:1}
+/* services */
+.item{border-radius:22px;min-height:150px}
+.item .ico{background:linear-gradient(135deg,#eef1ff,#dbe2ff)}.dark .item .ico{background:#27336b}
+.item::after{content:"Ajouter au devis";margin-top:auto;font-size:.78rem;font-weight:800;color:var(--orange-d);opacity:0;translate:0 6px;transition:.3s var(--ease)}
+.dark .item::after{color:var(--sun)}
+.item:hover::after,.item:focus-visible::after,.item[aria-pressed=true]::after{opacity:1;translate:0}
+.item[aria-pressed=true]::after{content:"✓ Ajouté"}
+.item[aria-pressed=true] .ico{background:var(--orange)}
+/* portfolio */
+.work{border-radius:22px;height:clamp(300px,52vh,470px)}
+.work::before{content:"⤢";position:absolute;z-index:2;right:12px;top:12px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#0e1743;font-size:1.2rem;opacity:0;scale:.5;transition:.3s var(--ease)}
+.work:hover::before,.work:focus-visible::before{opacity:1;scale:1}
+.lb-count{position:absolute;left:50%;top:1.7rem;translate:-50% 0;font-weight:800;font-size:.85rem;opacity:.7}
+#lb-img{transition:scale .35s var(--ease);cursor:zoom-in}#lb-img.zoom{scale:1.8;cursor:zoom-out}
+dialog[open]{grid-template-columns:minmax(0,1fr);overflow:hidden}.lb-top,.lb-bot{position:relative;z-index:2}
+/* étapes */
+.process{background:radial-gradient(50% 60% at 100% 0,#27398c,transparent),var(--navy-d)}
+@media(min-width:961px){.steps li{padding:0 .9rem 1.2rem 0}}
+@media(min-width:961px){.steps li.lit .num{animation:ring 1.6s ease-out 1}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(242,122,26,.7)}100%{box-shadow:0 0 0 18px rgba(242,122,26,0)}}
+/* contact */
+form{border-radius:var(--r)}.line{border:1px solid var(--line)}
+input:hover,select:hover,textarea:hover{border-color:var(--sun)}
+.btn-wa{background:#0b7a55;color:#fff}
+/* appel final + pied */
+.cta-end{margin:0;padding:80px 6vw;text-align:center;background:var(--warm)}
+.cta-box{position:relative;overflow:hidden;max-width:1100px;margin:auto;padding:clamp(2.4rem,6vw,4.5rem) 1.4rem;border-radius:36px;color:#fff;background:radial-gradient(60% 100% at 100% 0,rgba(242,122,26,.55),transparent),linear-gradient(135deg,var(--navy),var(--navy-d))}
+.cta-box h3{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.6rem}.cta-box p{color:#d5ddff}.cta-box .actions{justify-content:center}
+footer{padding-top:4rem;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--orange),var(--sun),#6d86ff,var(--orange));background-size:200%;animation:slide 8s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
+footer>p{max-width:1180px;margin:.9rem auto 0;font-size:.9rem}
+/* barre mobile */
+.mbar{display:none}
+@media(max-width:600px){
+.topbar,.topbar.small{left:8px;right:8px;top:8px;height:58px;padding:0 .6rem 0 1rem}
+section{padding-top:76px;padding-bottom:76px}.hero{padding-top:100px}
+.mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:.4rem;position:fixed;z-index:66;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:.4rem;border-radius:99px;background:var(--top);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 36px -16px rgba(0,0,0,.45);transition:translate .35s var(--ease)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem .3rem;border-radius:99px;text-decoration:none;font-weight:800;font-size:.86rem;color:var(--head)}
+.mbar a:nth-child(2){background:#0b7a55;color:#fff}.mbar a:nth-child(3){background:var(--orange);color:#0e1743}
+.mbar.hide{translate:0 160%}
+.dock{display:none}.tray{bottom:82px;max-width:calc(100vw - 24px);width:max-content}
+footer{padding-bottom:7rem}
+.stick{font-size:.7rem}.cursor-tag{display:none}
+}
+@media(prefers-reduced-motion:reduce){.cursor-tag{display:none}}
+/* annonce et parties masquées */
+.ann{display:block;width:fit-content;margin-bottom:1rem;padding:.6rem 1.1rem;border-radius:16px;background:linear-gradient(110deg,var(--orange),var(--sun));color:#0e1743;font-weight:800;text-decoration:none}
+.off-ribbon .ribbon,.off-stats .stats-strip,.off-shop .shop,.off-cta .cta-end{display:none}
+/* administration */
+#admin .box{max-width:860px;grid-template-columns:minmax(0,1fr)}
+#admin label{display:grid;gap:.3rem}#admin h2{font-size:2rem}
+#admin .head>div{flex:1}#admin .head .b{color:var(--ink);font-size:.85rem}#admin .head .b .i{width:1.1rem;height:1.1rem}
+#admin .tabs-a{position:sticky;top:0;z-index:4;flex-wrap:nowrap;overflow-x:auto}#admin .tabs-a .b{flex:1 0 auto}
+#admin .save{display:none;position:sticky;bottom:0;top:auto;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 1rem;border-radius:18px;background:var(--navy-d);color:#fff;font-weight:800;z-index:5}
+#admin .save.show{display:flex}
+#admin label.switch{display:flex;align-items:center;gap:.7rem}#admin .switch input{width:20px;height:20px;flex:none;accent-color:var(--orange)}
+#admin .chart{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;text-align:center}
+#admin .chart div{display:grid;justify-items:center;gap:.2rem}#admin .chart i{width:70%;min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(var(--sun),var(--orange))}
+#admin .rank{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center}#admin .rank i{grid-column:1/-1;height:7px;border-radius:9px;background:var(--orange)}
+#admin .photo>img{width:100%;height:200px;object-fit:contain;background:var(--alt);border-radius:14px}
+@media(max-width:600px){#admin .head{flex-wrap:wrap}#admin .head>div{flex:1 1 60%}#admin .tabs-a{display:grid;grid-template-columns:repeat(3,1fr)}#admin .tabs-a .b{padding:.5rem .2rem;font-size:.82rem}#admin .tabs-a .gl{display:none}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9c0 4 5 4 5 0 0 4 6 4 6 0 0 4 5 4 5 0M10 20v-5h4v5"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 11-4-4M14 3c0 3 2 5 5 5"/></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 00-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H4v16h5M14 8l4 4-4 4M18 12H9"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/></symbol><symbol id="i-poster" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 16l4-4 3 3 3-4 4 5"/><circle cx="9.5" cy="7.5" r="1.2"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-flyer" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c1-2 5-2 6 0M14 10h5M14 14h4"/></symbol><symbol id="i-vcard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M3 10v4h4l9 5V5l-9 5zM19 9c1.500 1.5 1.5 4.500 0 6M7 14l2 6h3"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 22l5-3 5 3-1.500-8"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 3-7 3-8 0z"/></symbol><symbol id="i-mug" viewBox="0 0 24 24"><path d="M4 7h13v10a4 4 0 01-4 4H8a4 4 0 01-4-4zM17 10h1.500a3 3 0 010 6H17M8 2v2M12 2v2"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M11.500 11.500L21 2M17 6l3 3M14 9l2 2"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0118 0zM21 16c2 1 2 3 1 3-4-2-9-2-13-1M12 7V5"/></symbol><symbol id="i-vest" viewBox="0 0 24 24"><path d="M7 3L4 8v13h16V8l-3-5-5 8zM12 11v10M4 16h5M15 16h5"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="17" rx="2"/><path d="M10 2h4v5h-4zM9 18c1-3 5-3 6 0"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-8"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.500v4M5 12.500h4M15.500 12h.01M18.500 13.500h.01"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M9 14L19 3l2 2-10 11zM9 14c-4 0-2 5-6 6 4 2 9 1 8-4"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M7 12h10"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.500 7L3 21l2-5.500A8 8 0 1121 12z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-2 1-2 6-2 6s5 0 6-2M9 15l-1-4c3-6 8-9 13-8 1 5-2 10-8 13zM8 11H4l3-4h5M13 16v4l4-3v-5"/><circle cx="15" cy="9" r="1.500"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10 20 4 14 3 5a2 2 0 012-2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></symbol><symbol id="i-hub" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.500" r="1.500"/><circle cx="4" cy="18" r="1.500"/><circle cx="20" cy="18" r="1.500"/><path d="M12 5v4M5.300 17l4-3.500M18.700 17l-4-3.500"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol></svg>
@@ -439,6 +547,7 @@ a.fab:not(.up){animation:pulse 2.8s infinite}
     </form>
   </div>
 </section>
+<div class="cta-end"><div class="cta-box reveal"><h3>Une idée en tête ?</h3><p>Parlons-en aujourd’hui, nous la mettons en forme avec vous.</p><div class="actions"><a class="btn btn-orange" href="#contact">Demander un devis</a><a class="btn btn-ghost" href="https://wa.me/22657790552" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Discuter sur WhatsApp</a></div></div></div>
 </main>
 <footer>
   <div class="wrap">
@@ -449,6 +558,7 @@ a.fab:not(.up){animation:pulse 2.8s infinite}
   </div>
 <p>Bobo-Dioulasso, secteur 22 · <a href="mailto:huscodesign226@gmail.com">huscodesign226@gmail.com</a></p></footer>
 
+<nav class="mbar" aria-label="Actions rapides"><a href="tel:+22657790552"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a href="https://wa.me/22657790552" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a><a href="#contact">Devis gratuit</a></nav>
 <div class="tray off" id="tray"><span id="count" aria-live="polite"></span><a href="#contact" class="btn btn-orange btn-small">Demander le devis</a></div>
 <div class="dock">
   <button type="button" class="fab up" id="top" aria-label="Revenir en haut"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
@@ -492,6 +602,7 @@ const TXT = [...document.querySelectorAll('.hero .lead, main h2, section .wrap .
 const ORIG = TXT.map((e) => e.textContent);
 (() => {
   const q = (s) => [...document.querySelectorAll(s)];
+  const SVC0 = q('.item').map((b) => b.dataset.name);
   TXT.forEach((el, i) => {
     const t = D.txt[i]; if (!t) return;
     const item = el.closest('.item');
@@ -519,6 +630,34 @@ const ORIG = TXT.map((e) => e.textContent);
     if (e.t) { w.dataset.title = w.querySelector('.cap').textContent = w.querySelector('img').alt = e.t; }
     if (e.c) w.dataset.cat = e.c;
   });
+  // Options ajoutées depuis l'administration
+  const allSvc = q('.item').map((b, i) => ({ b, key: SVC0[i], name: b.dataset.name }));
+  window.huscoSvc = allSvc.map(({ key, name }) => ({ key, name }));
+  allSvc.forEach(({ b, key, name }) => { if ((D.hidden || []).includes(key)) { q('[data-pick]').filter((p) => p.dataset.pick === name).forEach((p) => p.parentElement.remove()); b.closest('li').remove(); } });
+  (D.services || []).forEach((s) => {
+    const panel = document.getElementById(s.p); if (!panel || !s.n || q('.item').some((b) => b.dataset.name === s.n)) return;
+    const li = panel.querySelector('.svc li, .svc') && q(`#${s.p} .svc li`)[0] || q('.svc li')[0];
+    const c = li.cloneNode(true), b = c.querySelector('.item');
+    c.classList.add('in'); b.dataset.name = s.n; b.dataset.group = panel.querySelector('h3').textContent; b.querySelector('.name').textContent = s.n;
+    panel.querySelector('.svc').append(c);
+  });
+  const counter = document.querySelector('.stats-strip b'); if (counter) counter.dataset.n = counter.textContent = q('.svc .item').length;
+  const rank = (w) => (D.order || []).indexOf(w.dataset.key);
+  q('#track .work').sort((a, b) => rank(a) - rank(b)).forEach((w) => track.append(w));
+  const web = (u) => /^https:\/\//i.test(u || '');
+  [['https://www.tiktok.com/@husco.design226?_r=1&_t=ZS-94p5zvW5LkY', D.tiktok], ['https://www.facebook.com/profile.php?id=61550535419156', D.facebook], ['https://wnqjzkhh.mychariow.com/', D.shop]].forEach(([from, to]) => { if (web(to)) q(`a[href="${from}"]`).forEach((a) => a.href = to); });
+  if (D.address) {
+    const pin = document.querySelector('a[href*="google.com/maps"]');
+    pin.querySelector('small').parentNode.lastChild.textContent = D.address; pin.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.address);
+    document.querySelector('footer > p').firstChild.textContent = D.address + ' · ';
+    const badge = document.querySelector('.badge-live'); if (badge) badge.lastChild.textContent = D.address.split(',')[0] + ' · Devis gratuit';
+  }
+  if (D.ann?.on && D.ann.text) {
+    const a = document.createElement(web(D.ann.link) ? 'a' : 'div'); a.className = 'ann'; a.textContent = D.ann.text;
+    if (web(D.ann.link)) { a.href = D.ann.link; a.target = '_blank'; a.rel = 'noopener'; }
+    document.querySelector('.hero h1').before(a);
+  }
+  Object.entries(D.off || {}).forEach(([k, v]) => document.body.classList.toggle('off-' + k, !!v));
 })();
 
 
@@ -818,60 +957,165 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu(false); })
 document.addEventListener('click', (e) => { if (!e.target.closest('#menu, #burger')) openMenu(false); });
 $$('.item').forEach((b) => b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--px', e.clientX - r.left + 'px'); b.style.setProperty('--py2', e.clientY - r.top + 'px'); }));
 
-let tab = 'msg';
+let tab = 'home', dirty = false;
+try { tab = sessionStorage.getItem('husco-tab') || 'home'; } catch (e) {}
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const svg = (n) => { const s = el('span', { className: 'gl' }); s.innerHTML = `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`; return s; };
-const ICONS = { Messages: 'i-chat', Photos: 'i-image', Infos: 'i-doc', 'Déconnexion': 'i-out', Fermer: 'i-x', Enregistrer: 'i-disk', Entrer: 'i-key', Supprimer: 'i-trash', 'Marquer lu': 'i-tick', 'Marquer non lu': 'i-mail' };
+const ICONS = { Accueil: 'i-chart', Commandes: 'i-receipt', Photos: 'i-image', Services: 'i-hub', Contenu: 'i-pen', 'Réglages': 'i-key', 'Voir le site': 'i-out', 'Déconnexion': 'i-out', Enregistrer: 'i-disk', Entrer: 'i-key', Supprimer: 'i-trash', 'Marquer lu': 'i-tick', 'Marquer non lu': 'i-mail', Actualiser: 'i-bolt', 'Exporter (Excel)': 'i-doc', 'Tout marquer lu': 'i-tick', WhatsApp: 'i-chat', Appeler: 'i-phone', Ajouter: 'i-plus' };
 const btn = (text, fn, cls = 'b') => el('button', { type: 'button', className: cls, onclick: fn }, ...(ICONS[text] ? [svg(ICONS[text])] : []), text);
+const sure = (text, fn, cls) => { const b = btn(text, () => { if (b.dataset.ok) return fn(); b.dataset.ok = 1; b.lastChild.textContent = 'Confirmer ?'; setTimeout(() => { delete b.dataset.ok; b.lastChild.textContent = text; }, 4000); }, cls); return b; };
 const logout = () => { token = ''; try { sessionStorage.removeItem('husco-token'); } catch (e) {} draw(); };
 const fail = (e) => { if (e.status === 401) { toast('Session expirée, reconnectez-vous'); logout(); } else toast('Échec : vérifiez la connexion et vos droits'); };
+const touch = () => { dirty = true; box.querySelector('.save')?.classList.add('show'); };
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 async function save(reload = true) {
   if (!loaded) { toast('Contenu en ligne non chargé : actualisez la page avant d’enregistrer'); return; }
   try {
     const r = await api('/rest/v1/site_content?id=eq.1', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: D }) });
     if (!r.length) throw new Error();
-    toast('Enregistré : le site est à jour'); if (reload) setTimeout(() => location.reload(), 900);
+    dirty = false; toast('Enregistré : le site est à jour'); if (reload) setTimeout(() => location.reload(), 900);
   } catch (e) { fail(e); }
 }
-const field = (label, value, fn, big) => { const i = el(big ? 'textarea' : 'input', { value }); i.oninput = () => fn(i.value.trim()); return el('label', {}, label, i); };
-const cats = (value, fn) => { const s = el('select', {}, ...[['affiche', 'Affiches et flyers'], ['emballage', 'Emballages'], ['logo', 'Logos']].map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = value; s.onchange = () => fn(s.value); return s; };
-const picker = () => { const i = el('input', { type: 'file', accept: 'image/*' }); i.onchange = async () => {
-  const f = i.files[0]; if (!f) return; toast('Envoi de la photo…');
+const field = (label, value, fn, big) => { const i = el(big ? 'textarea' : 'input', { value: value || '' }); i.oninput = () => { fn(i.value.trim()); touch(); }; return el('label', {}, label, i); };
+const select = (options, value, fn) => { const s = el('select', {}, ...options.map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = value; s.onchange = () => fn(s.value); return s; };
+const check = (label, on, fn) => { const i = el('input', { type: 'checkbox', checked: on }); i.onchange = () => { fn(i.checked); touch(); }; return el('label', { className: 'switch' }, i, el('span', { textContent: label })); };
+const CATS = [['affiche', 'Affiches et flyers'], ['emballage', 'Emballages'], ['logo', 'Logos']];
+const card = (title, ...kids) => el('div', { className: 'card' }, el('strong', { textContent: title }), ...kids);
+const searchBox = (placeholder, host, sel) => { const s = el('input', { type: 'search', placeholder }); s.oninput = () => host.querySelectorAll(sel).forEach((c) => c.hidden = !(c.textContent + [...c.querySelectorAll('input,textarea')].map((i) => i.value).join(' ')).toLowerCase().includes(s.value.toLowerCase())); return s; };
+
+/* Commandes */
+const STATES = [['nouveau', 'Nouvelle'], ['encours', 'En cours'], ['livre', 'Livrée'], ['annule', 'Annulée']];
+const getRows = () => api('/rest/v1/messages?select=*&order=created_at.desc&limit=1000');
+const patch = (q, body) => api('/rest/v1/messages?' + q, { method: 'PATCH', body: JSON.stringify(body) });
+const day = (d) => new Date(d).toDateString();
+function csv(rows) {
+  const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const lines = [['Date', 'Nom', 'Téléphone', 'E-mail', 'Service', 'Détail', 'Message', 'Lu', 'Suivi'], ...rows.map((m) => [new Date(m.created_at).toLocaleString('fr-FR'), m.nom, m.tel, m.email, m.service, m.detail, m.message, m.lu ? 'oui' : 'non', (STATES.find((s) => s[0] === m.statut) || [])[1]])];
+  download('commandes-husco.csv', '\ufeff' + lines.map((l) => l.map(cell).join(';')).join('\r\n'), 'text/csv');
+}
+function download(name, text, type) { const a = el('a', { download: name, href: URL.createObjectURL(new Blob([text], { type })) }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const stat = (n, t, i) => el('div', { className: 'stat' }, svg(i), el('b', { textContent: n }), el('span', { textContent: t }));
+async function home(host) {
+  host.textContent = 'Chargement…';
   try {
-    const im = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(im.width, im.height));
-    const c = el('canvas', { width: im.width * k, height: im.height * k }), g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
-    const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', .85)), name = Date.now() + '.jpg';
-    await api('/storage/v1/object/photos/' + name, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
-    D.added.push({ t: f.name.replace(/\.\w+$/, '') + ' (' + Date.now().toString(36) + ')', c: 'affiche', src: SB_URL + '/storage/v1/object/public/photos/' + name });
-    await save();
-  } catch (e) { fail(e); }
-}; return i; };
-async function messages(list) {
-  list.textContent = 'Chargement…';
+    const rows = await getRows(); host.textContent = '';
+    host.append(el('div', { className: 'stats' }, stat(rows.length, 'Commandes', 'i-receipt'), stat(rows.filter((m) => !m.lu).length, 'Non lues', 'i-mail'), stat(rows.filter((m) => day(m.created_at) === day(Date.now())).length, 'Aujourd’hui', 'i-bolt')));
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, rows.filter((m) => day(m.created_at) === d.toDateString()).length]; });
+    const max = Math.max(1, ...days.map((d) => d[1]));
+    host.append(card('Les 7 derniers jours', el('div', { className: 'chart' }, ...days.map(([d, n]) => { const bar = el('i'); bar.style.height = n / max * 90 + 'px'; return el('div', {}, el('b', { textContent: n }), bar, el('small', { textContent: d.toLocaleDateString('fr-FR', { weekday: 'short' }) })); }))));
+    const count = {}; rows.forEach((m) => (m.detail || m.service || '').split(', ').filter(Boolean).forEach((s) => count[s] = (count[s] || 0) + 1));
+    const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    host.append(card('Services les plus demandés', ...(top.length ? top.map(([s, n]) => { const bar = el('i'); bar.style.width = n / top[0][1] * 100 + '%'; return el('div', { className: 'rank' }, el('span', { textContent: s }), el('b', { textContent: n }), bar); }) : [el('p', { textContent: 'Aucune commande pour le moment.' })])));
+  } catch (e) { host.textContent = ''; fail(e); }
+}
+let view = 'all';
+async function messages(host) {
+  host.textContent = 'Chargement…';
   try {
-    const rows = await api('/rest/v1/messages?select=*&order=created_at.desc&limit=200');
-    list.textContent = rows.length ? '' : 'Aucun message pour le moment. Les nouvelles commandes apparaîtront ici.';
-    if (rows.length) {
-      const stat = (n, t, i) => el('div', { className: 'stat' }, svg(i), el('b', { textContent: n }), el('span', { textContent: t }));
-      const search = el('input', { type: 'search', placeholder: 'Rechercher un nom, un numéro, un service…' });
-      search.oninput = () => list.querySelectorAll('.card').forEach((c) => c.hidden = !c.textContent.toLowerCase().includes(search.value.toLowerCase()));
-      list.append(el('div', { className: 'stats' }, stat(rows.length, 'Commandes', 'i-receipt'), stat(rows.filter((m) => !m.lu).length, 'Non lues', 'i-mail'), stat(rows.filter((m) => new Date(m.created_at).toDateString() === new Date().toDateString()).length, 'Aujourd’hui', 'i-bolt')), search);
+    const rows = await getRows(); host.textContent = '';
+    const list = el('div', { className: 'box' }), follow = rows.length && 'statut' in rows[0];
+    const views = [['all', 'Toutes'], ['new', 'Non lues'], ['today', 'Aujourd’hui'], ...(follow ? STATES : [])];
+    const show = () => { list.textContent = ''; const sel = rows.filter((m) => view === 'all' || (view === 'new' ? !m.lu : view === 'today' ? day(m.created_at) === day(Date.now()) : (m.statut || 'nouveau') === view));
+      if (!sel.length) list.append(el('p', { textContent: 'Aucune commande ici.' }));
+      sel.forEach((m) => { const num = (m.tel || '').replace(/\D/g, ''), hello = encodeURIComponent(`Bonjour ${m.nom}, ici Husco Design. Nous avons bien reçu votre demande.`);
+        list.append(el('div', { className: 'card order' + (m.lu ? '' : ' new') },
+          el('div', { className: 'who' }, el('i', { textContent: (m.nom || '?')[0].toUpperCase() }), el('strong', { textContent: m.nom }), el('small', { textContent: new Date(m.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) })),
+          el('span', { textContent: [m.service, m.detail].filter(Boolean).join(' : ') }), el('p', { textContent: m.message }), el('small', { textContent: [m.tel, m.email].filter(Boolean).join(' · ') }),
+          ...(follow ? [el('label', {}, 'Suivi', select(STATES, m.statut || 'nouveau', (v) => patch('id=eq.' + m.id, { statut: v }).then(() => { m.statut = v; m.lu = true; return patch('id=eq.' + m.id, { lu: true }); }).then(show, fail)))] : []),
+          el('div', { className: 'bar' },
+            el('a', { className: 'b p', href: `https://wa.me/${num}?text=${hello}`, target: '_blank', rel: 'noopener' }, svg('i-chat'), 'WhatsApp'),
+            el('a', { className: 'b', href: 'tel:' + m.tel }, svg('i-phone'), 'Appeler'),
+            ...(m.email ? [el('a', { className: 'b', href: 'mailto:' + m.email }, svg('i-mail'), 'E-mail')] : []),
+            btn(m.lu ? 'Marquer non lu' : 'Marquer lu', () => patch('id=eq.' + m.id, { lu: !m.lu }).then(() => { m.lu = !m.lu; show(); }, fail)),
+            sure('Supprimer', () => api('/rest/v1/messages?id=eq.' + m.id, { method: 'DELETE' }).then(() => { rows.splice(rows.indexOf(m), 1); show(); }, fail))))); });
+    };
+    const chips = el('div', { className: 'bar' }, ...views.map(([k, t]) => { const b = btn(t, () => { view = k; chips.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', o === b)); show(); }); b.setAttribute('aria-pressed', k === view); return b; }));
+    host.append(el('div', { className: 'bar' }, btn('Actualiser', () => messages(host)), btn('Tout marquer lu', () => patch('lu=eq.false', { lu: true }).then(() => messages(host), fail)), btn('Exporter (Excel)', () => csv(rows))), chips, searchBox('Rechercher un nom, un numéro, un service…', list, '.order'), list);
+    show();
+  } catch (e) { host.textContent = ''; fail(e); }
+}
+
+/* Photos */
+let upCat = 'affiche';
+const picker = () => { const i = el('input', { type: 'file', accept: 'image/*', multiple: true }); i.onchange = async () => {
+  const files = [...i.files]; if (!files.length) return;
+  if (!loaded) { toast('Contenu en ligne non chargé : actualisez la page'); return; }
+  i.disabled = true;
+  try {
+    for (const [n, f] of files.entries()) {
+      toast(`Envoi de la photo ${n + 1} sur ${files.length}…`);
+      const im = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(im.width, im.height));
+      const c = el('canvas', { width: im.width * k, height: im.height * k }), g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', .85)), name = Date.now() + '-' + n + '.jpg';
+      await api('/storage/v1/object/photos/' + name, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
+      D.added.push({ t: f.name.replace(/\.\w+$/, '') + ' (' + Date.now().toString(36) + n + ')', c: upCat, src: SB_URL + '/storage/v1/object/public/photos/' + name });
     }
-    rows.forEach((m) => list.append(el('div', { className: 'card' + (m.lu ? '' : ' new') },
-      el('div', { className: 'who' }, el('i', { textContent: (m.nom || '?')[0].toUpperCase() }), el('strong', { textContent: m.nom }), el('small', { textContent: new Date(m.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) })),
-      el('span', { textContent: [m.service, m.detail].filter(Boolean).join(' : ') }), el('p', { textContent: m.message }),
-      el('div', { className: 'bar' },
-        el('a', { className: 'b', href: 'tel:' + m.tel, textContent: m.tel }),
-        ...(m.email ? [el('a', { className: 'b', href: 'mailto:' + m.email, textContent: m.email })] : []),
-        btn(m.lu ? 'Marquer non lu' : 'Marquer lu', () => api('/rest/v1/messages?id=eq.' + m.id, { method: 'PATCH', body: JSON.stringify({ lu: !m.lu }) }).then(() => messages(list), fail)),
-        btn('Supprimer', (ev) => { const b = ev.currentTarget; if (b.textContent === 'Supprimer') { b.textContent = 'Confirmer'; return; } api('/rest/v1/messages?id=eq.' + m.id, { method: 'DELETE' }).then(() => messages(list), fail); })))));
-  } catch (e) { list.textContent = ''; fail(e); }
+    await save();
+  } catch (e) { i.disabled = false; fail(e); }
+}; return i; };
+function photos(host) {
+  const list = el('div', { className: 'box' });
+  host.append(card('Ajouter des photos (enregistrées aussitôt)', el('label', {}, 'Catégorie', select(CATS, upCat, (v) => upCat = v)), picker()));
+  const gone = Object.entries(D.edit).filter(([, e]) => e.del);
+  if (gone.length) host.append(card(`Corbeille (${gone.length})`, ...gone.map(([k, e]) => el('div', { className: 'rank' }, el('span', { textContent: e.t || k }), btn('Restaurer', () => { delete e.del; save(); })))));
+  const paint = () => {
+    list.textContent = '';
+    const rank = (w) => (D.order || []).indexOf(w.dataset.key);
+    const all = works.filter((w) => !D.edit[w.dataset.key]?.del).sort((a, b) => rank(a) - rank(b));
+    const move = (i, j) => { if (j < 0 || j >= all.length) return; const keys = all.map((w) => w.dataset.key); keys.splice(j, 0, ...keys.splice(i, 1)); D.order = keys; touch(); paint(); };
+    all.forEach((w, i) => {
+      const k = w.dataset.key, e = () => (D.edit[k] ||= {});
+      list.append(el('div', { className: 'card photo' }, el('img', { src: $('img', w).src, alt: '', loading: 'lazy' }), el('small', { textContent: `Position ${i + 1} sur ${all.length}` }),
+        el('div', { className: 'bar' }, btn('⇤ En premier', () => move(i, 0)), btn('← Avant', () => move(i, i - 1)), btn('Après →', () => move(i, i + 1))),
+        field('Titre', D.edit[k]?.t || w.dataset.title, (v) => e().t = v), el('label', {}, 'Catégorie', select(CATS, D.edit[k]?.c || w.dataset.cat, (v) => { e().c = v; touch(); })),
+        sure('Supprimer', () => { e().del = true; save(); })));
+    });
+  };
+  host.append(searchBox('Rechercher une photo…', list, '.photo'), list); paint();
 }
+
+/* Services */
+const PANELS = [['p1', 'Conception'], ['p2', 'Impression'], ['p3', 'Numérique et formation']];
+function services(host) {
+  let name = '', panel = 'p1';
+  const added = D.services || [];
+  host.append(card('Ajouter un service', field('Nom du service', '', (v) => name = v), el('label', {}, 'Famille', select(PANELS, panel, (v) => panel = v)),
+    btn('Ajouter', () => { if (!name) return toast('Écrivez le nom du service'); if ([...window.huscoSvc.map((s) => s.name), ...added.map((s) => s.n)].some((n) => n.toLowerCase() === name.toLowerCase())) return toast('Ce service existe déjà'); D.services = [...added, { n: name, p: panel }]; save(); }, 'b p')));
+  if (added.length) host.append(card('Services ajoutés par vous', ...added.map((s) => el('div', { className: 'rank' }, el('span', { textContent: s.n }), sure('Supprimer', () => { D.services = added.filter((x) => x !== s); save(); })))));
+  host.append(card('Services visibles sur le site (décochez pour masquer)', ...window.huscoSvc.map((s) => check(s.name, !(D.hidden || []).includes(s.key), (on) => { D.hidden = (D.hidden || []).filter((k) => k !== s.key); if (!on) D.hidden.push(s.key); }))));
+}
+
+/* Contenu */
+function content(host) {
+  D.ann ||= { on: false, text: '', link: '' }; D.off ||= {};
+  host.append(card('Annonce sur l’accueil (promo, fête, congés…)', check('Afficher l’annonce', D.ann.on, (v) => D.ann.on = v), field('Texte', D.ann.text, (v) => D.ann.text = v), field('Lien (facultatif, commence par https://)', D.ann.link, (v) => D.ann.link = v)),
+    card('Parties visibles', ...[['ribbon', 'Bandeau défilant'], ['stats', 'Chiffres clés'], ['shop', 'Encadré boutique'], ['cta', 'Appel « Une idée en tête ? »']].map(([k, t]) => check(t, !D.off[k], (v) => D.off[k] = !v))),
+    card('Titre d’accueil', field('Ligne 1', D.h1 || 'Donnez vie', (v) => D.h1 = v), field('Ligne 2', D.h2 || 'à vos idées !', (v) => D.h2 = v)));
+  const texts = card('Textes du site', ...TXT.map((n, i) => field(ORIG[i].slice(0, 40), D.txt[i] || ORIG[i], (v) => { if (v && v !== ORIG[i]) D.txt[i] = v; else delete D.txt[i]; }, ORIG[i].length > 45)));
+  texts.children[0].after(searchBox('Chercher un texte…', texts, 'label'));
+  host.append(texts);
+}
+
+/* Réglages */
+function settings(host) {
+  host.append(card('Coordonnées', field('Téléphone principal', D.tel1, (v) => D.tel1 = v), field('Second téléphone', D.tel2, (v) => D.tel2 = v), field('Numéro WhatsApp (avec indicatif, sans +)', D.wa, (v) => D.wa = v.replace(/\D/g, '')), field('E-mail affiché', D.email, (v) => D.email = v), field('Adresse', D.address || 'Bobo-Dioulasso, secteur 22', (v) => D.address = v)),
+    card('Liens', field('TikTok', D.tiktok || 'https://www.tiktok.com/@husco.design226', (v) => D.tiktok = v), field('Facebook', D.facebook || 'https://www.facebook.com/profile.php?id=61550535419156', (v) => D.facebook = v), field('Boutique', D.shop || 'https://wnqjzkhh.mychariow.com/', (v) => D.shop = v)));
+  const file = el('input', { type: 'file', accept: '.json,application/json' });
+  file.onchange = async () => { try {
+    const x = JSON.parse(await file.files[0].text());
+    if (!x || typeof x.txt !== 'object' || typeof x.edit !== 'object' || !Array.isArray(x.added)) throw new Error();
+    D = x; touch(); toast('Sauvegarde chargée : appuyez sur Enregistrer');
+  } catch (e) { toast('Ce fichier n’est pas une sauvegarde valide'); } };
+  host.append(card('Sauvegarde du site', el('p', { textContent: 'Gardez une copie de vos textes, réglages et liste de photos avant un gros changement.' }), btn('Télécharger la sauvegarde', () => download('sauvegarde-husco.json', JSON.stringify(D), 'application/json')), el('label', {}, 'Restaurer une sauvegarde', file)));
+  const p1 = el('input', { type: 'password', autocomplete: 'new-password' }), p2 = el('input', { type: 'password', autocomplete: 'new-password' });
+  host.append(card('Changer la clé d’administration', el('label', {}, 'Nouvelle clé (8 caractères minimum)', p1), el('label', {}, 'Répétez la nouvelle clé', p2),
+    btn('Changer la clé', async () => { if (p1.value.length < 8 || p1.value !== p2.value) return toast('Les deux clés doivent être identiques (8 caractères minimum)'); try { await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: p1.value }) }); p1.value = p2.value = ''; toast('Clé modifiée'); } catch (e) { fail(e); } })));
+}
+
 function draw() {
   box.textContent = '';
   const host = el('div', { className: 'box' }); box.append(host);
-  const close = btn('Fermer', () => location.hash = 'accueil');
   if (!token) {
     const mail = el('input', { type: 'email', placeholder: 'E-mail administrateur', autocomplete: 'username' });
     const key = el('input', { type: 'password', placeholder: 'Clé d’administration', autocomplete: 'current-password' });
@@ -882,27 +1126,14 @@ function draw() {
     key.onkeydown = (e) => { if (e.key === 'Enter') go(); };
     const show = el('input', { type: 'checkbox', onchange: () => key.type = show.checked ? 'text' : 'password' });
     host.className = 'box login';
-    host.append($('.topbar .brand img.lg-d').cloneNode(), el('h2', { textContent: 'Espace administrateur' }), el('p', { textContent: 'Donnez vie à vos idées !' }), mail, key, el('label', { className: 'show' }, show, 'Afficher la clé'), btn('Entrer', go, 'b p'), close); return;
+    host.append($('.topbar .brand img.lg-d').cloneNode(), el('h2', { textContent: 'Espace administrateur' }), el('p', { textContent: 'Donnez vie à vos idées !' }), mail, key, el('label', { className: 'show' }, show, 'Afficher la clé'), btn('Entrer', go, 'b p'), btn('Voir le site', () => location.hash = 'accueil')); return;
   }
-  host.append(el('header', { className: 'head' }, svg('i-shield'), el('div', {}, el('strong', { textContent: 'Husco Design' }), el('small', { textContent: 'Tableau de bord' }))), el('div', { className: 'bar tabs-a' }, ...[['msg', 'Messages'], ['photos', 'Photos'], ['infos', 'Infos']].map(([k, t]) => { const b = btn(t, () => { tab = k; draw(); }); b.setAttribute('aria-pressed', k === tab); return b; }), btn('Déconnexion', logout), close));
-  if (tab === 'msg') { const list = el('div', { className: 'box' }); host.append(list); messages(list); return; }
-  host.append(el('div', { className: 'bar save' }, btn('Enregistrer', () => save(), 'b p')));
-  if (tab === 'infos') {
-    host.append(el('div', { className: 'card' },
-      field('Titre d’accueil, ligne 1', D.h1 || 'Donnez vie', (v) => D.h1 = v),
-      field('Titre d’accueil, ligne 2', D.h2 || 'à vos idées !', (v) => D.h2 = v),
-      field('Téléphone principal', D.tel1, (v) => D.tel1 = v), field('Second téléphone', D.tel2, (v) => D.tel2 = v),
-      field('E-mail affiché', D.email, (v) => D.email = v)),
-      el('div', { className: 'card' }, el('strong', { textContent: 'Textes du site' }), ...TXT.map((n, i) => field(ORIG[i].slice(0, 40), D.txt[i] || ORIG[i], (v) => D.txt[i] = v, ORIG[i].length > 45))));
-  } else {
-    host.append(el('div', { className: 'card' }, el('strong', { textContent: 'Ajouter une photo (enregistrée aussitôt)' }), picker()));
-    works.filter((w) => !D.edit[w.dataset.key]?.del).forEach((w) => {
-      const k = w.dataset.key, e = () => (D.edit[k] ||= {});
-      host.append(el('div', { className: 'card' }, el('img', { src: $('img', w).src, alt: '' }),
-        field('Titre', D.edit[k]?.t || w.dataset.title, (v) => e().t = v), cats(D.edit[k]?.c || w.dataset.cat, (v) => e().c = v),
-        btn('Supprimer', (ev) => { const b = ev.currentTarget; if (b.textContent === 'Supprimer') { b.textContent = 'Confirmer la suppression'; return; } e().del = true; save(); })));
-    });
-  }
+  const PAGES = { home: ['Accueil', home], msg: ['Commandes', messages], photos: ['Photos', photos], svc: ['Services', services], content: ['Contenu', content], set: ['Réglages', settings] };
+  if (!PAGES[tab]) tab = 'home';
+  host.append(el('header', { className: 'head' }, svg('i-shield'), el('div', {}, el('strong', { textContent: 'Husco Design' }), el('small', { textContent: 'Tableau de bord' })), btn('Voir le site', () => location.hash = 'accueil'), btn('Déconnexion', logout)),
+    el('div', { className: 'bar tabs-a' }, ...Object.entries(PAGES).map(([k, [t]]) => { const b = btn(t, () => { tab = k; try { sessionStorage.setItem('husco-tab', k); } catch (e) {} draw(); }); b.setAttribute('aria-pressed', k === tab); return b; })));
+  const page = el('div', { className: 'box' }); host.append(page); PAGES[tab][1](page);
+  host.append(el('div', { className: 'save' + (dirty ? ' show' : '') }, el('span', { textContent: 'Modifications non enregistrées' }), btn('Enregistrer', () => save(), 'b p')));
 }
 const route = () => { const on = location.hash === '#admin'; box.hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; if (on) draw(); };
 addEventListener('hashchange', route); route();
@@ -965,6 +1196,47 @@ addEventListener('scroll',()=>requestAnimationFrame(scroll),{passive:true});scro
 // Changement de thème en fondu
 const t=q('#theme');let inside=false;
 document.addEventListener('click',e=>{if(inside||calm||!document.startViewTransition||!e.target.closest('#theme'))return;e.stopPropagation();document.startViewTransition(()=>{inside=true;t.click();inside=false})},true);
+})();
+</script>
+<script id="pro-js">
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,c,h='')=>{const n=document.createElement(t);n.className=c;n.innerHTML=h;return n};
+
+/* accueil : badge, étiquettes flottantes */
+$('.hero h1').parentNode.prepend(el('span','badge-live','<i></i>Bobo-Dioulasso · Devis gratuit'));
+const fan=$('.fan');
+fan.append(el('div','stick s1','<b style="background:#1b2a6b"></b><b style="background:#f27a1a"></b><b style="background:#ffb84d"></b><span style="margin-left:.9rem">Identité visuelle</span>'),
+ el('div','stick s2','✓ Qualité garantie'),
+ el('div','cursor-tag','<svg viewBox="0 0 24 24"><path d="M3 3l7 18 2.5-7.5L20 11z"/></svg><span>Husco</span>'));
+fan.querySelectorAll('.stick,.cursor-tag').forEach(n=>n.setAttribute('aria-hidden','true'));
+
+/* bandeau défilant des services */
+const rib=el('div','ribbon','<div></div>');rib.setAttribute('aria-hidden','true');$('.hero').after(rib);
+const fill=()=>{const d=rib.firstChild;d.textContent='';for(let k=0;k<2;k++)$$('.svc .name').forEach(n=>{const s=el('span','');s.textContent=n.textContent;d.append(s)});d.style.animationDuration='80s'};
+fill();setTimeout(fill,6500);
+
+/* envoi du formulaire par WhatsApp */
+const wa=el('button','btn btn-wa','<svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Envoyer plutôt par WhatsApp');wa.type='button';$('#send').after(wa);
+wa.onclick=()=>{
+ const v=id=>$('#'+id).value.trim();
+ if(!v('message')){$('#status').textContent='Écrivez d’abord votre message.';$('#message').focus();return}
+ const picked=$$('.item[aria-pressed=true]').map(b=>b.dataset.name).join(', ');
+ const body=['Bonjour Husco Design !',[v('prenom'),v('nom')].join(' ').trim()&&'Je suis '+[v('prenom'),v('nom')].join(' ').trim()+'.',v('service')&&'Service : '+v('service'),picked&&'Choix : '+picked,v('message')].filter(Boolean).join('\n');
+ open($('.dock a.fab').href.split('?')[0]+'?text='+encodeURIComponent(body),'_blank','noopener');
+};
+
+/* visionneuse : compteur et zoom */
+const lb=$('#lb'),img=$('#lb-img'),count=el('span','lb-count');lb.append(count);
+new MutationObserver(()=>{img.classList.remove('zoom');const all=$$('#track .work:not(.clone)'),i=all.findIndex(w=>w.dataset.title===$('#lb-title').textContent);count.textContent=i<0?'':(i+1)+' / '+all.length}).observe($('#lb-title'),{childList:true});
+img.addEventListener('click',e=>{const r=img.getBoundingClientRect();img.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;img.classList.toggle('zoom')});
+
+/* barres : se cachent en descendant ou dans le formulaire */
+let py=scrollY;const top=$('.topbar'),bar=$('.mbar');
+addEventListener('scroll',()=>{const y=scrollY,d=y-py;if(Math.abs(d)>8){top.classList.toggle('hide',d>0&&y>500&&!$('#menu.open'));py=y}
+ const c=$('#contact').getBoundingClientRect();bar.classList.toggle('hide',c.top<innerHeight*.5&&c.bottom>innerHeight*.5)},{passive:true});
+
 })();
 </script>
 </body>
