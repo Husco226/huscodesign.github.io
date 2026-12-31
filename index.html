@@ -1239,5 +1239,46 @@ addEventListener('scroll',()=>{const y=scrollY,d=y-py;if(Math.abs(d)>8){top.clas
 
 })();
 </script>
+<style>
+.aide{position:fixed;right:86px;bottom:22px;z-index:67;display:flex;align-items:center;gap:.55rem;border:0;border-radius:99px;padding:.85rem 1.2rem;background:var(--navy);color:#fff;font-weight:800;box-shadow:0 14px 28px -10px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25)}
+.aide i{width:9px;height:9px;border-radius:50%;background:#43e09b}
+.aide-box{position:fixed;right:18px;bottom:86px;z-index:88;width:min(370px,calc(100vw - 24px));height:min(520px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.aide-box header{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;background:var(--navy);color:#fff;font-weight:800}
+.aide-box header button{background:none;border:0;color:#fff;font-size:1.2rem}
+.aide-log{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.aide-log p{max-width:85%;padding:.6rem .9rem;border-radius:16px;background:var(--alt);white-space:pre-wrap;overflow-wrap:anywhere}
+.aide-log p.moi{align-self:flex-end;background:var(--orange);color:var(--navy-d)}
+.aide-box form{display:flex;gap:.5rem;padding:.7rem;border-radius:0;border-top:1px solid var(--line);box-shadow:none}
+.aide-box form button{border:0;border-radius:14px;padding:0 1rem;background:var(--orange);color:var(--navy-d);font-weight:800}
+.aide-wa{padding:0 1rem .7rem;font-size:.82rem;color:var(--muted)}
+@media(max-width:600px){.aide{right:12px;bottom:82px;padding:.7rem 1rem}.tray:not(.off)~.aide{bottom:142px}.aide-box{right:12px;bottom:82px;height:min(520px,calc(100dvh - 100px))}}
+</style>
+<button type="button" class="aide" aria-expanded="false" aria-controls="aide-box"><i></i>Assistance client</button>
+<div class="aide-box" id="aide-box" role="dialog" aria-label="Assistance client" hidden>
+<header>Assistant Husco (IA)<button type="button" aria-label="Fermer">✕</button></header>
+<div class="aide-log" aria-live="polite"><p>Bonjour ! Je suis l’assistant automatique de Husco Design. Que puis-je faire pour vous ?</p></div>
+<div class="aide-wa">Réponses générées par une IA. Pour une personne : <a href="https://wa.me/22657790552" target="_blank" rel="noopener">WhatsApp</a></div>
+<form><input aria-label="Votre question" placeholder="Votre question…" maxlength="500" required><button>Envoyer</button></form>
+</div>
+<script>
+(()=>{
+const URL_IA='https://kffnkrsfigaaptogrjaj.supabase.co/functions/v1/assistant';
+const b=document.querySelector('.aide'),box=document.querySelector('.aide-box'),log=box.querySelector('.aide-log'),f=box.querySelector('form'),inp=f.querySelector('input'),hist=[];
+const open=o=>{box.hidden=!o;b.setAttribute('aria-expanded',o);if(o)inp.focus()};
+b.onclick=()=>open(box.hidden);box.querySelector('header button').onclick=()=>open(false);
+box.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const say=(t,c='')=>{const p=document.createElement('p');p.textContent=t;p.className=c;log.append(p);log.scrollTop=log.scrollHeight;return p};
+f.onsubmit=async e=>{
+ e.preventDefault();const q=inp.value.trim();if(!q||f.dataset.busy)return;
+ f.dataset.busy=1;inp.value='';say(q,'moi');hist.push({role:'user',content:q});const p=say('…');
+ try{
+  const r=await fetch(URL_IA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-7)}),signal:AbortSignal.timeout(30000)});
+  const d=await r.json();if(!r.ok||!d.reply)throw 0;
+  p.textContent=d.reply;hist.push({role:'assistant',content:d.reply});
+ }catch(x){hist.pop();p.textContent='L’assistant est indisponible pour le moment. Écrivez-nous sur WhatsApp au +226 57 79 05 52.'}
+ delete f.dataset.busy;log.scrollTop=log.scrollHeight;
+};
+})();
+</script>
 </body>
 </html>
