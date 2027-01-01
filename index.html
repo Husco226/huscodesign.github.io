@@ -1122,6 +1122,22 @@ function memoire(host) {
   host.append(card(`Informations mémorisées (${list.length})`, ...list.map((s, i) => el('div', { className: 'card' },
     field('Information ' + (i + 1), s, (v) => D.savoir[i] = v, true),
     sure('Supprimer', () => { D.savoir = list.filter((_, j) => j !== i); save(); })))));
+  const convos = el('div', { className: 'box' });
+  host.append(convos);
+  api('/rest/v1/conversations?select=*&order=updated_at.desc&limit=30').then((rows) => {
+    const out = el('p', { textContent: '' }); out.style.whiteSpace = 'pre-wrap';
+    const go = btn('Résumer les conversations', async () => {
+      go.disabled = true; out.textContent = 'Préparation du résumé…';
+      try { out.textContent = (await api('/functions/v1/assistant', { method: 'POST', body: JSON.stringify({ action: 'resume' }) })).reply; }
+      catch (e) { out.textContent = ''; fail(e); }
+      go.disabled = false;
+    }, 'b p');
+    convos.append(card(`Résumé (${rows.length} dernières conversations)`, rows.length ? go : el('p', { textContent: 'Aucune conversation pour le moment.' }), out),
+      ...rows.map((c) => el('div', { className: 'card' },
+        el('details', {}, el('summary', { textContent: new Date(c.updated_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) + ' · ' + (c.messages[0]?.content || '').slice(0, 60) }),
+          ...c.messages.map((m) => el('p', { textContent: (m.role === 'user' ? 'Client : ' : 'Assistant : ') + m.content }))),
+        sure('Supprimer', () => api('/rest/v1/conversations?id=eq.' + c.id, { method: 'DELETE' }).then(draw, fail)))));
+  }, fail);
 }
 
 function draw() {
@@ -1279,11 +1295,12 @@ addEventListener('scroll',()=>{const y=scrollY,d=y-py;if(Math.abs(d)>8){top.clas
 <div class="aide-log" aria-live="polite"><p>Bonjour 👋 Bienvenue chez Husco Design. Comment puis-je vous aider ?</p></div>
 <div class="aide-q"><button type="button">Quels sont vos services ?</button><button type="button">Comment demander un devis ?</button><button type="button">Où êtes-vous situés ?</button></div>
 <form><input aria-label="Votre message" placeholder="Écrivez votre message…" maxlength="500" required><button aria-label="Envoyer">↑</button></form>
+<small style="text-align:center;padding:0 .8rem .6rem;color:var(--muted)">Les échanges sont enregistrés pour améliorer notre service.</small>
 </div>
 <script>
 (()=>{
 const URL_IA='https://kffnkrsfigaaptogrjaj.supabase.co/functions/v1/assistant';
-const b=document.querySelector('.aide'),box=document.querySelector('.aide-box'),log=box.querySelector('.aide-log'),f=box.querySelector('form'),inp=f.querySelector('input'),hist=[];
+const b=document.querySelector('.aide'),box=document.querySelector('.aide-box'),log=box.querySelector('.aide-log'),f=box.querySelector('form'),inp=f.querySelector('input'),hist=[],cid=crypto.randomUUID();
 const open=o=>{box.hidden=!o;b.setAttribute('aria-expanded',o);if(o&&matchMedia('(hover: hover)').matches)inp.focus()};
 b.onclick=()=>open(box.hidden);box.querySelector('header button').onclick=()=>open(false);
 box.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
@@ -1294,7 +1311,7 @@ f.onsubmit=async e=>{
  f.dataset.busy=1;inp.value='';say(q,'moi');hist.push({role:'user',content:q});
  const p=say('');p.innerHTML='<span class="aide-dots" aria-label="En train d’écrire"><i></i><i></i><i></i></span>';
  try{
-  const r=await fetch(URL_IA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-7)}),signal:AbortSignal.timeout(30000)});
+  const r=await fetch(URL_IA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,messages:hist.slice(-7)}),signal:AbortSignal.timeout(30000)});
   const d=await r.json();if(!r.ok||!d.reply)throw 0;
   p.textContent=d.reply.replace(/\*\*/g,'');hist.push({role:'assistant',content:d.reply});
  }catch(x){hist.pop();p.textContent='Je n’arrive pas à répondre pour le moment. Réessayez dans un instant ou envoyez-nous votre demande avec le formulaire de devis.'}
