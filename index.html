@@ -1132,11 +1132,20 @@ function memoire(host) {
       catch (e) { out.textContent = ''; fail(e); }
       go.disabled = false;
     }, 'b p');
+    const date = (c) => new Date(c.updated_at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const ouvrir = (c, nom) => {
+      const log = el('div', { className: 'wa-log' }, el('span', { className: 'wa-day', textContent: 'Dernier message : ' + date(c) }),
+        ...c.messages.map((m) => el('p', { className: m.role === 'user' ? '' : 'moi', textContent: m.content.replace(/\*\*/g, '') })));
+      const vue = el('div', { className: 'wa' }, el('header', {}, btn('←', () => vue.remove(), ''), el('strong', { textContent: nom }),
+        sure('Supprimer', () => api('/rest/v1/conversations?id=eq.' + c.id, { method: 'DELETE' }).then(draw, fail), '')), log);
+      box.append(vue); log.scrollTop = log.scrollHeight;
+    };
     convos.append(card(`Résumé (${rows.length} dernières conversations)`, rows.length ? go : el('p', { textContent: 'Aucune conversation pour le moment.' }), out),
-      ...rows.map((c) => el('div', { className: 'card' },
-        el('details', {}, el('summary', { textContent: new Date(c.updated_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) + ' · ' + (c.messages[0]?.content || '').slice(0, 60) }),
-          ...c.messages.map((m) => el('p', { textContent: (m.role === 'user' ? 'Client : ' : 'Assistant : ') + m.content }))),
-        sure('Supprimer', () => api('/rest/v1/conversations?id=eq.' + c.id, { method: 'DELETE' }).then(draw, fail)))));
+      el('div', { className: 'wa-list' }, ...rows.map((c, i) => {
+        const nom = 'Client ' + c.id.slice(0, 4).toUpperCase();
+        return el('button', { type: 'button', className: 'wa-row', onclick: () => ouvrir(c, nom) }, el('i', { textContent: '👤' }), el('strong', { textContent: nom }), el('small', { textContent: date(c) }),
+          el('span', { textContent: c.messages.at(-1)?.content.replace(/\*\*/g, '') || '' }));
+      })));
   }, fail);
 }
 
@@ -1300,24 +1309,72 @@ addEventListener('scroll',()=>{const y=scrollY,d=y-py;if(Math.abs(d)>8){top.clas
 <script>
 (()=>{
 const URL_IA='https://kffnkrsfigaaptogrjaj.supabase.co/functions/v1/assistant';
-const b=document.querySelector('.aide'),box=document.querySelector('.aide-box'),log=box.querySelector('.aide-log'),f=box.querySelector('form'),inp=f.querySelector('input'),hist=[],cid=crypto.randomUUID();
-const open=o=>{box.hidden=!o;b.setAttribute('aria-expanded',o);if(o&&matchMedia('(hover: hover)').matches)inp.focus()};
+const b=document.querySelector('.aide'),box=document.querySelector('.aide-box'),log=box.querySelector('.aide-log'),f=box.querySelector('form'),inp=f.querySelector('input'),send=f.querySelector('button'),chips=box.querySelector('.aide-q');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cid=crypto.randomUUID(),hist=[],tip;
+try{const s=JSON.parse(sessionStorage.getItem('husco-chat'));if(s){cid=s.cid;hist=s.hist}}catch(e){}
+const keep=()=>{try{sessionStorage.setItem('husco-chat',JSON.stringify({cid,hist:hist.slice(-20)}))}catch(e){}};
+const down=()=>log.scrollTop=log.scrollHeight;
+const heure=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const say=(t,c,at)=>{const p=document.createElement('p'),s=document.createElement('span'),h=document.createElement('small');p.className=c;s.textContent=t;h.textContent=at?heure(at):'';p.append(s,h);log.append(p);down();return p};
+hist.forEach(m=>say(m.content.replace(/\*\*/g,''),m.role==='user'?'moi':'',m.t));chips.hidden=hist.length>0;
+const sync=()=>send.disabled=!!f.dataset.busy||!inp.value.trim();inp.addEventListener('input',sync);sync();
+const open=o=>{
+ tip?.remove();b.setAttribute('aria-expanded',o);
+ if(o){box.classList.remove('out');box.hidden=false;down();if(matchMedia('(hover: hover)').matches)inp.focus()}
+ else if(calm)box.hidden=true;
+ else{box.classList.add('out');setTimeout(()=>{if(box.classList.contains('out'))box.hidden=true},220)}
+};
 b.onclick=()=>open(box.hidden);box.querySelector('header button').onclick=()=>open(false);
 box.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
-const say=(t,c='')=>{const p=document.createElement('p');p.textContent=t;p.className=c;log.append(p);log.scrollTop=log.scrollHeight;return p};
-box.querySelectorAll('.aide-q button').forEach(q=>q.onclick=()=>{if(f.dataset.busy)return;inp.value=q.textContent;f.requestSubmit()});
+const vv=window.visualViewport;vv?.addEventListener('resize',()=>{box.style.setProperty('--vh',vv.height+'px');down()});
+if(!hist.length)setTimeout(()=>{if(!box.hidden||location.hash==='#admin')return;tip=document.createElement('button');tip.type='button';tip.className='aide-tip';tip.textContent='Une question ? Je suis là 👋';tip.onclick=()=>open(true);document.body.append(tip);setTimeout(()=>tip.remove(),7000)},6000);
+const ecrire=(p,text)=>new Promise(done=>{const s=p.firstChild;if(calm){s.textContent=text;return done()}
+ const t0=performance.now(),d=Math.min(1600,text.length*14);
+ (function tick(t){const k=Math.min(1,(t-t0)/d);s.textContent=text.slice(0,Math.ceil(text.length*k));down();k<1?requestAnimationFrame(tick):done()})(t0)});
+chips.querySelectorAll('button').forEach(q=>q.onclick=()=>{if(f.dataset.busy)return;inp.value=q.textContent;f.requestSubmit()});
 f.onsubmit=async e=>{
  e.preventDefault();const q=inp.value.trim();if(!q||f.dataset.busy)return;
- f.dataset.busy=1;inp.value='';say(q,'moi');hist.push({role:'user',content:q});
- const p=say('');p.innerHTML='<span class="aide-dots" aria-label="En train d’écrire"><i></i><i></i><i></i></span>';
+ f.dataset.busy=1;inp.value='';sync();chips.hidden=true;log.querySelectorAll('.aide-go').forEach(n=>n.remove());
+ say(q,'moi',Date.now());hist.push({role:'user',content:q,t:Date.now()});
+ const p=say('','');p.firstChild.innerHTML='<span class="aide-dots" aria-label="En train d’écrire"><i></i><i></i><i></i></span>';
  try{
-  const r=await fetch(URL_IA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,messages:hist.slice(-7)}),signal:AbortSignal.timeout(30000)});
+  const r=await fetch(URL_IA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,messages:hist.slice(-7).map(({role,content})=>({role,content}))}),signal:AbortSignal.timeout(30000)});
   const d=await r.json();if(!r.ok||!d.reply)throw 0;
-  p.textContent=d.reply.replace(/\*\*/g,'');hist.push({role:'assistant',content:d.reply});
- }catch(x){hist.pop();p.textContent='Je n’arrive pas à répondre pour le moment. Réessayez dans un instant ou envoyez-nous votre demande avec le formulaire de devis.'}
- delete f.dataset.busy;log.scrollTop=log.scrollHeight;
+  hist.push({role:'assistant',content:d.reply,t:Date.now()});keep();
+  await ecrire(p,d.reply.replace(/\*\*/g,''));p.lastChild.textContent=heure(Date.now());
+  if(/devis|formulaire/i.test(d.reply)){const go=document.createElement('button');go.type='button';go.className='aide-go';go.textContent='Ouvrir le formulaire de devis';go.onclick=()=>{open(false);document.querySelector('#contact').scrollIntoView()};log.append(go)}
+ }catch(x){hist.pop();p.firstChild.textContent='Je n’arrive pas à répondre pour le moment. Réessayez dans un instant ou envoyez-nous votre demande avec le formulaire de devis.';inp.value=q}
+ delete f.dataset.busy;sync();down();
 };
 })();
 </script>
+<style id="wa">
+/* administration : façon WhatsApp */
+#admin .wa-list{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.wa-row{display:grid;grid-template-columns:auto 1fr auto;gap:.1rem .8rem;width:100%;padding:.8rem 1rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.wa-row:hover{background:var(--alt)}.wa-row i{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#cfd8dc;color:#fff;font-style:normal;font-size:1.3rem}
+.wa-row small{color:var(--muted)}.wa-row span{grid-column:2/-1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wa{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;max-width:720px;margin:auto;background:#efeae2 radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.5px) 0 0/18px 18px;color:#111b21;animation:wa-in .3s var(--ease)}
+@keyframes wa-in{from{translate:40px 0;opacity:0}}
+.wa header{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;background:#008069;color:#fff}.wa header strong{flex:1}
+.wa header button{border:0;background:none;color:#fff;font-weight:800;padding:.4rem}
+.wa-log{flex:1;overflow:auto;padding:.8rem 4%;display:flex;flex-direction:column;gap:.35rem}
+.wa-log p{max-width:82%;align-self:flex-start;padding:.45rem .7rem;border-radius:0 10px 10px 10px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.15);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.wa-log p.moi{align-self:flex-end;background:#d9fdd3;border-radius:10px 0 10px 10px}
+.wa-log .wa-day{align-self:center;padding:.25rem .7rem;border-radius:8px;background:#fff;font-size:.78rem;color:#54656f}
+/* assistant */
+.aide-box{transform-origin:bottom right}
+.aide-box[hidden]{display:none}.aide-box.out{animation:aide-out .22s forwards}
+@keyframes aide-out{to{opacity:0;translate:0 24px;scale:.94}}
+.aide-log{scroll-behavior:smooth;overscroll-behavior:contain;background:var(--alt) radial-gradient(rgba(120,130,180,.14) 1px,transparent 1.5px) 0 0/18px 18px}
+.aide-log p small{display:block;margin-top:.15rem;font-size:.68rem;font-weight:600;opacity:.55;text-align:right}
+.aide-log .aide-go{align-self:flex-start;border:0;border-radius:99px;padding:.5rem .9rem;background:var(--navy);color:#fff;font-weight:800;font-size:.84rem;animation:aide-in .3s var(--ease)}
+.aide-box form button{transition:scale .2s var(--ease),opacity .2s}.aide-box form button:disabled{opacity:.45;scale:.88}
+.aide-q{scrollbar-width:none}.aide-q button{transition:translate .2s var(--ease),border-color .2s}.aide-q button:hover{translate:0 -2px}
+.aide-tip{position:fixed;right:86px;bottom:84px;z-index:67;border:1px solid var(--line);border-radius:18px 18px 5px 18px;padding:.7rem 1rem;background:var(--card);box-shadow:var(--shadow);font-weight:800;animation:aide-in .4s var(--ease)}
+@media(max-width:600px){.aide-box{right:0;left:0;bottom:0;width:100%;height:var(--vh,100dvh);border-radius:0;z-index:95}.aide-tip{right:12px;bottom:142px}}
+@media(prefers-reduced-motion:reduce){.aide-box,.wa{animation:none!important}}
+</style>
 </body>
 </html>
