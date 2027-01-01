@@ -878,12 +878,16 @@ $('#lb-ask').onclick = () => {
 };
 
 // Affiches de l'accueil (reprises de la galerie)
-['Scara, concerts à venir', 'Salon de beauté Chez Viviane', 'Chipsy, sachet banane plantain'].forEach((title) => {
-  const src = works.find((w) => w.dataset.title === title) || works[$('#fan').children.length % works.length];
+const heroKeys = [];
+['Scara, concerts à venir', 'Salon de beauté Chez Viviane', 'Chipsy, sachet banane plantain'].forEach((def, i) => {
+  const free = (w) => w.isConnected && !heroKeys.includes(w.dataset.key);
+  const byKey = (k) => works.find((w) => w.dataset.key === k && free(w));
+  const src = byKey((D.hero || [])[i]) || byKey(def) || works.find(free);
   if (!src) return;
-  const b = document.createElement('button');
+  heroKeys.push(src.dataset.key);
+  const title = src.dataset.title, b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-label', 'Agrandir : ' + title);
-  const img = $('img', src).cloneNode(); img.alt = title; b.append(img);
+  const img = $('img', src).cloneNode(); img.alt = title; img.loading = 'eager'; b.append(img);
   b.onclick = () => { viewList = works; show(works.indexOf(src)); lb.showModal(); };
   $('#fan').append(b);
 });
@@ -1054,7 +1058,28 @@ const picker = () => { const i = el('input', { type: 'file', accept: 'image/*', 
     await save();
   } catch (e) { i.disabled = false; fail(e); }
 }; return i; };
+/* Affiches mises en avant */
+function heroCard() {
+  const all = works.filter((w) => !D.edit[w.dataset.key]?.del);
+  const picks = [...(D.hero || heroKeys)], box = el('div', { className: 'card' });
+  const paint = () => {
+    box.textContent = '';
+    box.append(el('strong', { textContent: 'Les 3 affiches de l’accueil' }));
+    ['Affiche de gauche', 'Affiche de droite', 'Affiche du centre (devant)'].forEach((label, i) => {
+      const cur = all.find((w) => w.dataset.key === picks[i]) || all.find((w) => w.dataset.key === heroKeys[i]);
+      if (!cur) return;
+      const choose = select(all.map((w) => [w.dataset.key, D.edit[w.dataset.key]?.t || w.dataset.title]), cur.dataset.key, (v) => {
+        const j = picks.indexOf(v); if (j > -1) picks[j] = cur.dataset.key;
+        picks[i] = v; D.hero = [...picks]; touch(); paint();
+      });
+      box.append(el('label', {}, label, choose), el('img', { src: $('img', cur).src, alt: '', style: 'height:120px;object-fit:contain' }));
+    });
+    box.append(btn('Enregistrer', () => save(), 'b p'));
+  };
+  paint(); return box;
+}
 function photos(host) {
+  host.append(heroCard());
   const list = el('div', { className: 'box' });
   host.append(card('Ajouter des photos (enregistrées aussitôt)', el('label', {}, 'Catégorie', select(CATS, upCat, (v) => upCat = v)), picker()));
   const gone = Object.entries(D.edit).filter(([, e]) => e.del);
